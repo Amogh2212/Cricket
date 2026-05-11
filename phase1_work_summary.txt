@@ -1,0 +1,66 @@
+Phase 1 Work Summary - Cricket AI
+
+Goal:
+- Set up the environment and run MediaPipe Pose detection in real time using a webcam.
+- Build a live camera pipeline that shows the webcam feed with a skeleton overlay and prints landmark coordinates.
+
+Required Tools and Environment:
+1. Python 3.10 or 3.11 installed and added to PATH.
+2. Virtual environment support via Python venv.
+3. pip for installing dependencies.
+4. Libraries: opencv-python, mediapipe, numpy.
+5. Webcam hardware (default camera or alternative camera index).
+6. Terminal / command-line access (PowerShell on Windows).
+7. A project folder structure with `phase1_pose`, `data`, and `models` directories.
+
+Ordered Phase 1 Steps:
+1. Install Python and create a virtual environment.
+   - Verify `python --version`.
+   - Create venv with `python -m venv venv`.
+   - Activate the venv using `venv\Scripts\activate` on Windows.
+
+2. Install dependencies.
+   - Install OpenCV, MediaPipe, and NumPy: `pip install opencv-python mediapipe numpy`.
+   - Save dependencies to `requirements.txt` with `pip freeze > requirements.txt`.
+   - Verify imports and versions with short Python commands.
+
+3. Test the webcam.
+   - Use `phase1_pose/test_webcam.py` to verify the camera opens.
+   - Confirm a live feed window appears and the program exits cleanly with Q.
+   - Fix camera index issues by trying `cv2.VideoCapture(1)` or `2`, or using `cv2.CAP_DSHOW` on Windows.
+
+4. Run MediaPipe Pose detection.
+   - Use `phase1_pose/pose_live.py` to process webcam frames with MediaPipe.
+   - Draw the 33 pose landmarks and connection lines on each frame.
+   - Display the live skeleton overlay and FPS counter.
+
+5. Extract and print keypoint coordinates.
+   - Use `phase1_pose/pose_keypoints.py` to read pose landmarks from the camera.
+   - Flatten the 33 landmarks into a 132-value array: `[x, y, z, visibility]` for each point.
+   - Print selected joint coordinates to the console every few frames.
+
+6. Record batting videos.
+   - Use `phase1_pose/record_batting.py` to capture labeled cricket shot videos.
+   - Save recordings to `data/raw_videos/` with shot label filenames.
+   - Record multiple clips for different shot types: cover_drive, pull_shot, straight_drive, sweep, cut_shot, flick, defend, leave.
+
+7. Visualise keypoints on a still frame.
+   - Use `phase1_pose/visualise_frame.py` to load a saved video.
+   - Extract a frame, detect pose landmarks, and annotate keypoints with index labels.
+   - Save the annotated frame image for review.
+
+Checklist for Phase 1 Completion:
+- Python 3.10+ installed and verified.
+- Virtual environment created and activated.
+- `opencv-python`, `mediapipe`, and `numpy` installed.
+- `requirements.txt` saved.
+- Webcam test passes and live video appears.
+- Pose skeleton overlay works in real time at acceptable FPS (20+ fps if possible).
+- Keypoint coordinates are printed and understood.
+- At least three batting sessions recorded for multiple shot types.
+- Videos saved to `data/raw_videos/` with correct labels.
+- Able to explain x, y, z, and visibility values for landmarks.
+
+Notes:
+- Phase 1 prepares the pipeline for Phase 2 dataset creation and Phase 3 model training.
+- The folder structure should include `phase1_pose/` and `data/raw_videos/`.

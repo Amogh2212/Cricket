@@ -1,0 +1,12 @@
+{
+  "cover": 0,
+  "defense": 1,
+  "flick": 2,
+  "hook": 3,
+  "late_cut": 4,
+  "lofted": 5,
+  "pull": 6,
+  "square_cut": 7,
+  "straight": 8,
+  "sweep": 9
+}

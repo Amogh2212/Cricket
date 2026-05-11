@@ -1,0 +1,20 @@
+Accuracy:    0.4900
+Macro F1:    0.4462
+Weighted F1: 0.4900
+
+              precision    recall  f1-score   support
+
+       cover     0.3810    0.4000    0.3902        20
+     defense     0.5775    0.6721    0.6212        61
+       flick     0.4138    0.4800    0.4444        25
+        hook     0.3611    0.5652    0.4407        23
+    late_cut     0.3659    0.4839    0.4167        31
+      lofted     0.6452    0.4651    0.5405        43
+        pull     0.4091    0.3462    0.3750        26
+  square_cut     0.3333    0.2500    0.2857        28
+    straight     0.6667    0.5556    0.6061        72
+       sweep     0.3684    0.3182    0.3415        22
+
+    accuracy                         0.4900       351
+   macro avg     0.4522    0.4536    0.4462       351
+weighted avg     0.5033    0.4900    0.4900       351

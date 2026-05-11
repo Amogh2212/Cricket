@@ -1,0 +1,13 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+
+# Project artefacts
+data/_hf_cache/
+data/_extracted/
+data/raw_videos/
+data/dataset_summary.csv
+frame_*_annotated.png
+models/*.task
+context_graph.json
